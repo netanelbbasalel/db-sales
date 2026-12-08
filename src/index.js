@@ -60,6 +60,12 @@ app.post('/add', async (c) => {
             ON CONFLICT (sale_date) DO UPDATE SET amount = EXCLUDED.amount`
   return c.redirect('/')
 })
-// (9) the delete route goes here
+
+// DELETE
+app.post('/delete', async (c) => {
+  const body = await c.req.parseBody()
+  await sql`DELETE FROM sales WHERE sale_date = ${body.sale_date}`
+  return c.redirect('/')
+})
 
 export default app
