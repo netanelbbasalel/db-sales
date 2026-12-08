@@ -8,7 +8,12 @@ const layout = (body) => `
 <html>
 <head>
   <title>Daily Sales Register</title>
-  <!-- (3) the styles go here -->
+  <style>
+    body { background-color: black; color: yellow; font-family: Arial, sans-serif; padding: 2rem; }
+    table { border-collapse: collapse; margin-top: 1rem; }
+    th, td { border: 1px solid yellow; padding: 0.5rem 1rem; text-align: left; }
+    button { background-color: black; color: yellow; border: 1px solid yellow; padding: 0.25rem 0.75rem; cursor: pointer; }
+  </style>
 </head>
 <body>
   <h1>Daily Sales Register</h1>
