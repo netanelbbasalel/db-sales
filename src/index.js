@@ -23,7 +23,14 @@ const layout = (body) => `
 
 // READ: one page with the form and every row
 app.get('/', async (c) => {
-  // (5) the sales query goes here
+  const rows = await sql`SELECT to_char(sale_date, 'YYYY-MM-DD') AS sale_date, amount FROM sales ORDER BY sale_date DESC`
+  const trs = rows.map(r => `
+    <tr>
+      <td>${r.sale_date}</td>
+      <td>$${r.amount}</td>
+      <!-- (6) the delete button goes here -->
+    </tr>
+  `).join('')
   // (7) the total query goes here
   return c.html(layout(`
     <form method="post" action="/add">
@@ -31,7 +38,10 @@ app.get('/', async (c) => {
       <input type="number" name="amount" step="0.01" min="0" placeholder="amount" required />
       <button>add</button>
     </form>
-    <!-- (5) the sales table goes here -->
+    <table>
+      <tr><th>date</th><th>amount</th><th></th></tr>
+      ${trs}
+    </table>
     <!-- (7) the Total sales line goes here -->
   `))
 })
