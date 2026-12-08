@@ -3,10 +3,13 @@ import { sql } from 'bun'
 
 const app = new Hono()
 
-// connection test: count the rows in the sales table
-app.get('/', async (c) => {
-  const [row] = await sql`SELECT COUNT(*) AS n FROM sales`
-  return c.text(`Connected to Neon. Rows in sales: ${row.n}`)
-})
+// (2) the layout helper goes here
+
+// main page route: you will edit this line often
+app.get('/', (c) => c.html('<h1>Daily Sales Register</h1>'))
+
+// (4) the register page route replaces the app.get line above
+// (8) the add route goes here
+// (9) the delete route goes here
 
 export default app
