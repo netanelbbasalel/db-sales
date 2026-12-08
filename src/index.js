@@ -21,10 +21,20 @@ const layout = (body) => `
 </body>
 </html>`
 
-// main page route: you will edit this line often
-app.get('/', (c) => c.html(layout('')))
-
-// (4) the register page route replaces the app.get line above
+// READ: one page with the form and every row
+app.get('/', async (c) => {
+  // (5) the sales query goes here
+  // (7) the total query goes here
+  return c.html(layout(`
+    <form method="post" action="/add">
+      <input type="date" name="sale_date" required />
+      <input type="number" name="amount" step="0.01" min="0" placeholder="amount" required />
+      <button>add</button>
+    </form>
+    <!-- (5) the sales table goes here -->
+    <!-- (7) the Total sales line goes here -->
+  `))
+})
 // (8) the add route goes here
 // (9) the delete route goes here
 
