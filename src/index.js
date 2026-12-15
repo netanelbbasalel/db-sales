@@ -17,6 +17,7 @@ const layout = (body) => `
 </head>
 <body>
   <h1>Daily Sales Register</h1>
+  <p><a href="https://disbursements-theta.vercel.app" style="color: yellow">Cash Disbursements Journal</a></p>
   ${body}
 </body>
 </html>`
